@@ -1,94 +1,120 @@
-# south-central-railway-ticket-system
-🚆 South Central Railway – Train Ticket Booking System
+Railway Ticket Booking Management System
 
-📌 About the Project
+Project Description
 
-This project is a simple Train Ticket Booking System developed using Python. It is designed to manage basic railway operations, such as agent login, train information, station details, and searching for trains based on source and destination.
+The Railway Ticket Booking Management System is a menu-driven Python application designed to manage basic railway booking operations. It provides separate login and registration options for agents and customers. Users can search for trains, select reservation classes, calculate ticket fares and generate ticket details. Customers can also book food items during their journey.
 
-The main purpose of this project is to apply Python programming concepts and understand how Object-Oriented Programming works in a real-world application.
-
-🛠️ Technologies Used
+Technologies Used
 
 - Python
+- Pandas
 - NumPy
-- Object-Oriented Programming (OOP)
+- Excel
 
-✨ Features
+Python Concepts Used
 
-- Agent Login using username and password
-- User details management
-- Train information storage
-- Railway station and route information
-- Search trains using source and destination
-- Simple menu-driven interface
-
-🧠 Python Concepts Used
-
-- Classes and Objects
-- Constructors ("__init__")
-- NumPy Arrays
-- For Loops
+- Functions
 - Conditional Statements
-- Match-Case Statements
-- User Input and Output Operations
+- Match-Case
+- Loops
+- User Input and Output
+- Random Number Generation
+- Date and Time Handling
+- File Handling using Pandas
 
-🚉 Train Routes
+Features
 
-Currently, the project includes train information for the following route:
+1. Agent Login
 
-- Kacheguda to Kamareddy
-- Intermediate stations and departure timings
+- Agent authentication using Excel records.
+- Separate agent dashboard.
+- Train ticket booking.
+- Train information.
 
-▶️ How to Run the Project
+2. Customer Login
 
-Step 1: Clone the repository
+- Customer authentication using Excel records.
+- Separate customer dashboard.
+- Train search.
+- Ticket booking.
+- Food booking.
 
-git clone YOUR_REPOSITORY_URL
+3. Registration
 
-Step 2: Install NumPy
+- Agent registration.
+- Customer registration.
+- Collects name, username, password, phone number and email.
+- Stores registration details in Excel files.
+- Agent registration also collects station/location.
 
-pip install numpy
+4. Train Ticket Booking
 
-Step 3: Run the Python file
+- Source and destination station selection.
+- Displays available trains for the selected route.
+- Reservation class selection.
+- Distance-based fare calculation.
+- Generates ticket details with a PNR number.
 
-python main.py
+5. Reservation Classes
 
+- General (GN)
+- Second Sitting (2S)
+- Sleeper (SL)
+- AC Chair Car (CC)
+- AC 3 Tier (3A)
+- AC 2 Tier (2A)
+- AC First Class (1A)
 
-🔐 Demo Login Credentials
+6. Food Booking
 
-The following credentials are available for testing the Agent Login functionality.
+- Displays available train names.
+- Provides a food menu with prices.
+- Allows customers to select and edit food orders.
+- Provides order confirmation.
 
-S.No.| Username| Password
+7. Support
 
-1| rishik@123| rishik@123
+- Collects customer name, phone number and problem description.
 
-2| pooja@123| pooja@123
+Excel Files Used
 
-3| lucky@123| lucky@123
+1. "South_Central_Railway_With_Direct_Train_Names.xlsx" – Station information.
+2. "South_Central_Railway_With_Direct_Train_Names (3).xlsx" – Contains:
+   - Source_Destination sheet
+   - Train_Examples sheet
+   - Fare sheet
+3. "Agent_Details.xlsx" – Agent login and registration details.
+4. "Customer_Login_Details.xlsx" – Customer login and registration details.
 
-4| laddu@123| laddu@123
+Required Python Libraries
 
-5| rishitha@123| rishitha@123
+Install the required libraries using:
 
-Note: These are demo credentials used for project testing and educational purposes only.
+pip install pandas numpy openpyxl
 
+How to Run
 
-🚀 Future Enhancements
+1. Install Python and the required libraries.
+2. Place the Excel files in the specified folder.
+3. Update the Excel file paths according to your system.
+4. Run the Python program.
+5. Select an option from the main menu.
+6. Login or register as an agent or customer.
+7. Use the available dashboard options.
 
-I plan to improve this project by adding:
+Project Limitations
 
-- Customer Registration and Login
-- Train Ticket Booking
-- Ticket Cancellation
-- Seat Availability Checking
-- Payment Integration
-- PNR Status Checking
-- Database Connectivity
+- Ticket management and cancellation are not implemented.
+- Payment processing is not implemented.
+- Ticket details are displayed but are not stored in a permanent booking database.
+- Food orders are not stored permanently.
+- The application uses Excel files for data storage.
 
-📌 Project Status
+Future Enhancements
 
-Currently under development. More features will be added in future updates.
-
-📄 License
-
-This project is created for educational purposes and to improve my Python programming skills.
+- Implement PNR-based ticket management.
+- Add ticket cancellation.
+- Store booking history.
+- Implement seat availability management.
+- Add email-based booking confirmation.
+- Develop a graphical user interface.
