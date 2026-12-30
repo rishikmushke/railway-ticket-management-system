@@ -19,7 +19,7 @@ def agent_ticket(today_date,agent_pnr,agent_selected_reservation,agent_distance,
     print("Date         :",today_date)
     print("PNR NO       :",agent_pnr)
     print("Reservation  :",agent_selected_reservation)
-    print("Fare         :",round(agent_distance*fare))
+    print("Fare         :",round(agent_distance*fare),"₹")
     print("Source       :",agent_source)
     print("Destination  :",agent_destination)
     print("-----------Thank You-----------------------")
@@ -30,7 +30,7 @@ def customer_ticket(today_date,customer_pnr,customer_selected_reservation,custom
     print("Date         :",today_date)
     print("PNR NO       :",customer_pnr)
     print("Reservation  :",customer_selected_reservation)
-    print("Fare         :",round(customer_distance*fare))
+    print("Fare         :",round(customer_distance*fare),"₹")
     print("Source       :",customer_source)
     print("Destination  :",customer_destination)
     print("-----------Thank You-----------------------")
@@ -83,15 +83,16 @@ match choice:
             print("Invalid credentials!!!")
             exit(0)
         print("\n---AGENT DASHBOARD--")
-        print("1.TRAIN TICKET BOOKING\n2.TICKET MANAGEMENT\n3.PAYMENT AND BANK DETAILS\n4.TRAIN INFORMATION")
-        agentchoice=int(input("\nENTER YOUR CHOICE: "))
-        match agentchoice:
-            case 1 | "TRAIN TICKET BOOKING":
-                print(df.Station_Name)
-                agent_source=input("Enter the source staion name(ex:-kacheguda )\n\n Enter your selection:")
-                agent_destination=input("Enter the destination station in number(ex:-kamareddy)\n\nEnter your selection:")
-                if ((df1["Source_Station"]==agent_source) & (df1["Destination_Station"]==agent_destination)).any():
-                    agent_train=df1.loc[(df1["Source_Station"]==agent_source) & (df1["Destination_Station"]==agent_destination),"Train_Name"].values
+        while (1):
+            print("1.TRAIN TICKET BOOKING\n2.TICKET MANAGEMENT\n3.PAYMENT AND BANK DETAILS\n4.TRAIN INFORMATION")
+            agentchoice=int(input("\nENTER YOUR CHOICE: "))
+            match agentchoice:
+                case 1 | "TRAIN TICKET BOOKING":
+                    print(df.Station_Name)
+                    agent_source=input("Enter the source staion name(ex:-kacheguda )\n\n Enter your selection:")
+                    agent_destination=input("Enter the destination station in number(ex:-kamareddy)\n\nEnter your selection:")
+                    if ((df1["Source_Station"]==agent_source) & (df1["Destination_Station"]==agent_destination)).any():
+                        agent_train=df1.loc[(df1["Source_Station"]==agent_source) & (df1["Destination_Station"]==agent_destination),"Train_Name"].values
                     for train in agent_train:
                         print(train)
                             
@@ -131,21 +132,21 @@ match choice:
                     elif agent_selected_reservationin in ["AC First Class","1A"]:
                         fare=3.52
                         agent_ticket(today_date,agent_pnr,agent_selected_reservation,agent_distance,fare,agent_source,agent_destination)
-                else:
-                    print("No trians found!!!!")
-                    exit(0)
+                    else:
+                        print("No trians found!!!!")
+                        exit(0)
                 
             
-            case 2 | "TICKET MANAGEMENT":
+                case 2 | "TICKET MANAGEMENT":
             
-                print("DATA BASE IS REQUIRED")
+                    print("DATA BASE IS REQUIRED")
                 
-            case 3 | "TRAIN INFORMATION":
-                print("The available Trains are....")
-                print(df2["Train_names"])
+                case 3 | "TRAIN INFORMATION":
+                    print("The available Trains are....")
+                    print(df2["Train_names"])
                 
-            case _:
-                print("Invalid selection!!!!") 
+                case _:
+                    print("Invalid selection!!!!") 
     
     case 2:
         user,password=customer_login()
@@ -155,19 +156,21 @@ match choice:
         else:
             print("Wrong credentials try again!!!")
             exit(0)
-        print("CUSTOMER DASHBOARD \n 1. Ticket Booking\n 2. Train search\n 3. Food Booking")
-        customer_selection=int(input("Enter your selection :"))
-        match customer_selection:
-            case 1 | "Ticket Booking" :
-                print("Enter the source and destination to Book your Ticket !!!\n")
-                print(df.Station_Name)
-                customer_source=input("Enter the source:")
-                customer_destination=input("Enter the destination:")
-                if((df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination)).any():
-                    customer_trains=df1.loc[(df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination),"Train_Name"].values
-                    print("Available trains List: \n")
-                    for train in customer_trains:
-                        print(train)
+        while (1):
+            print("CUSTOMER DASHBOARD \n")
+            print(" 1. Ticket Booking\n 2. Train search\n 3. Food Booking")
+            customer_selection=int(input("Enter your selection :"))
+            match customer_selection:
+                case 1 | "Ticket Booking" :
+                    print("Enter the source and destination to Book your Ticket !!!\n")
+                    print(df.Station_Name)
+                    customer_source=input("Enter the source:")
+                    customer_destination=input("Enter the destination:")
+                    if((df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination)).any():
+                        customer_trains=df1.loc[(df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination),"Train_Name"].values
+                        print("Available trains List: \n")
+                        for train in customer_trains:
+                            print(train)
                     user_selected_train=input("\nEnter the train name to Book Ticket:")
                     if (df1["Train_Name"]==user_selected_train).any():
                         customer_distance=df1.loc[(df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination) & (df1["Train_Name"]==user_selected_train),"Approx_Distance_KM"].values[0]
@@ -206,30 +209,30 @@ match choice:
                         customer_ticket(today_date,customer_pnr,customer_selected_reservation,customer_distance,fare,customer_source,customer_destination)    
                     else:
                         print("Wrong Reservation selection!!!!")
-            case 2 | "Ticket Booking":
-                print("Welcome to Train search !!!")
-                print(df.Station_Name)
-                customer_source=input("Enter the source:")
-                customer_destination=input("Enter the destination:")
-                if((df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination)).any():
-                    customer_trains=df1.loc[(df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination),"Train_Name"].values
-                    print("Available trains List: ")
-                    print("\n")
-                    for train in customer_trains:
-                        print(train)
-                else:
-                    print("You Entered a Wrong Source or destination!!!")        
-                    exit(0)
+                case 2 | "Ticket Booking":
+                    print("Welcome to Train search !!!")
+                    print(df.Station_Name)
+                    customer_source=input("Enter the source:")
+                    customer_destination=input("Enter the destination:")
+                    if((df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination)).any():
+                        customer_trains=df1.loc[(df1["Source_Station"]==customer_source) & (df1["Destination_Station"]==customer_destination),"Train_Name"].values
+                        print("Available trains List: ")
+                        print("\n")
+                        for train in customer_trains:
+                            print(train)
+                    else:
+                        print("You Entered a Wrong Source or destination!!!")        
+                        exit(0)
                     
-            case 3 | "Food Booking":
-                print("Welcome to Food Booking....")
-                print(df2["Train_Name"])
-                food_train=input("Enter your train name to Book food :")
-                if(df2["Train_Name"]==food_train).any():
-                    print("The Menu :\nVeg Biryani - ₹120\n","Paneer Biryani - ₹150\n","Egg Biryani - ₹130\n","Chicken Biryani - ₹180\n","Chicken Dum Biryani - ₹200\n","Mutton Biryani - ₹250\n","Special Chicken Biryani - ₹220\n","Veg Pulao - ₹100\n","Jeera Rice - ₹90\n","Curd Rice - ₹80\n")
-                    food_selection=input("Enter your selection: ")
-                    print("Your Booked items: ",food_selection)
-                    food_edit=int(input("Enter 1 to Confirm and 2 to edit the Ordered food :"))
+                case 3 | "Food Booking":
+                    print("Welcome to Food Booking....")
+                    print(df2["Train_Name"])
+                    food_train=input("Enter your train name to Book food :")
+                    if(df2["Train_Name"]==food_train).any():
+                        print("The Menu :\nVeg Biryani - ₹120\n","Paneer Biryani - ₹150\n","Egg Biryani - ₹130\n","Chicken Biryani - ₹180\n","Chicken Dum Biryani - ₹200\n","Mutton Biryani - ₹250\n","Special Chicken Biryani - ₹220\n","Veg Pulao - ₹100\n","Jeera Rice - ₹90\n","Curd Rice - ₹80\n")
+                        food_selection=input("Enter your selection: ")
+                        print("Your Booked items: ",food_selection)
+                        food_edit=int(input("Enter 1 to Confirm and 2 to edit the Ordered food :"))
                     if food_edit==1:
                         print("your Order will be delived with in the 15 min\n Thankyou for understanding\nPayment should be done to the delivery agent")
                     elif food_edit==2:
@@ -240,9 +243,9 @@ match choice:
                     else:
                         print("Wrong slection!!!")
             
-            case _:
-                print("Invalid choice!!!")
-                exit(0)
+                case _:
+                    print("Invalid choice!!!")
+                    exit(0)
                 
     case 3:
         customer_choice=int(input("Enter 1 for Agent registration 2 for Customer Registration :"))
@@ -299,4 +302,3 @@ match choice:
      
     case _:
         print("Invalid selection!!!")
-        exit(0)
